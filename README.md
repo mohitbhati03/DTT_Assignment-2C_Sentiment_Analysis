@@ -137,43 +137,6 @@ Custom Prediction System
 
 ---
 
-## Results
-
-### Accuracy
-
-```
-========================================
-MODEL EVALUATION RESULTS
-========================================
-Accuracy   : 70.45%
-CV Accuracy: 70.61%  (5-fold avg, ±1.05%)
-========================================
-```
-
-### Cross Validation (5-Fold)
-
-```
-Fold Scores : ['68.92%', '69.87%', '71.18%', '71.40%', '71.69%']
-CV Mean     : 70.61%
-CV Std Dev  : ±1.05%   ← low = consistent model
-```
-
-### Classification Report
-
-```
-              precision    recall  f1-score   support
-
-    negative       0.71      0.72      0.71       458
-     neutral       0.65      0.65      0.65       458
-    positive       0.76      0.75      0.75       458
-
-    accuracy                           0.70      1374
-   macro avg       0.70      0.70      0.70      1374
-weighted avg       0.70      0.70      0.70      1374
-```
-
----
-
 ## Setup & Run
 
 ### Step 1 — Create Virtual Environment
@@ -213,23 +176,56 @@ Then: **Kernel → Restart & Run All**
 
 ---
 
-## Custom Prediction
+## Results
 
-```python
-import pickle
-from sentiment_analysis import preprocess_text
+### Accuracy
 
-with open('models/model.pkl', 'rb') as f:
-    model = pickle.load(f)
-with open('models/vectorizer.pkl', 'rb') as f:
-    vectorizer = pickle.load(f)
-
-text = "This airline is absolutely fantastic!"
-cleaned = preprocess_text(text)
-features = vectorizer.transform([cleaned])
-result = model.predict(features)[0]
-print(f"Sentiment: {result}")  # → positive
 ```
+========================================
+MODEL EVALUATION RESULTS
+========================================
+Accuracy   : 70.45%
+CV Accuracy: 70.61%  (5-fold avg, ±1.05%)
+========================================
+```
+
+### Cross Validation (5-Fold)
+
+```
+Fold Scores : ['68.92%', '69.87%', '71.18%', '71.40%', '71.69%']
+CV Mean     : 70.61%
+CV Std Dev  : ±1.05%   ← low = consistent model
+```
+
+### Classification Report
+
+```
+              precision    recall  f1-score   support
+
+    negative       0.71      0.72      0.71       458
+     neutral       0.65      0.65      0.65       458
+    positive       0.76      0.75      0.75       458
+
+    accuracy                           0.70      1374
+   macro avg       0.70      0.70      0.70      1374
+weighted avg       0.70      0.70      0.70      1374
+```
+
+--- 
+
+## Screenshots
+ 
+| Before vs After Balancing | WordCloud by Sentiment |
+| --- | --- |
+| ![Before After Balancing](images/before_after_balancing.png) | ![WordCloud](images/wordcloud.png) |
+ 
+| Confusion Matrix | Top Words per Sentiment |
+| --- | --- |
+| ![Confusion Matrix](images/confusion_matrix.png) | ![Top Words](images/top_words_per_sentiment.png) |
+
+---
+
+## Custom Prediction
 
 ### Sample Predictions
 
