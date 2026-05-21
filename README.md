@@ -86,42 +86,35 @@ positive    2,363   (~16%)
 ---
 
 ## ML Pipeline
-
-```
-Raw Tweet
-    ↓
-Data Loading (Tweets.csv)
-    ↓
-Data Cleaning (drop nulls, duplicates, invalid labels)
-    ↓
-NLP Preprocessing
- ├── Lowercase
- ├── Remove URLs, @mentions, #hashtags
- ├── Remove punctuation & numbers
- ├── Remove stopwords (198 base + 15 custom airline words)
- └── Lemmatization (WordNetLemmatizer)
-    ↓
-Dataset Balancing (Undersampling → 2,290 per class)
-    ↓
-TF-IDF Vectorization
- ├── max_features = 20,000
- ├── ngram_range  = (1, 3)
- ├── sublinear_tf = True
- └── min_df = 2, max_df = 0.95
-    ↓
-Train-Test Split (80% / 20%)
-    ↓
-Model Training — LinearSVC (C=0.5)
-    ↓
-5-Fold Cross Validation
-    ↓
-Evaluation (Accuracy, Confusion Matrix, Classification Report)
-    ↓
-Visualizations (Heatmap, Bar Chart, WordCloud, Top Words)
-    ↓
-Save Model → models/model.pkl + models/vectorizer.pkl
-    ↓
-Custom Prediction System
+ 
+```mermaid
+flowchart TD
+    A[Raw Tweet] --> B[Data Loading
+Tweets.csv]
+    B --> C[Data Cleaning
+Drop nulls, duplicates, invalid labels]
+    C --> D[NLP Preprocessing
+Lowercase · Remove URLs · @mentions · #hashtags
+Remove punctuation & numbers · Stopwords · Lemmatization]
+    D --> E[Dataset Balancing
+Undersampling → 2,290 per class]
+    E --> F[TF-IDF Vectorization
+max_features=20000 · ngram_range=1,3]
+    F --> G[Train-Test Split
+80% Train · 20% Test]
+    G --> H[Model Training
+LinearSVC C=0.5]
+    H --> I[5-Fold Cross Validation]
+    I --> J[Evaluation
+Accuracy · Confusion Matrix · Classification Report]
+    J --> K[Visualizations
+Heatmap · Bar Chart · WordCloud · Top Words]
+    K --> L[Save Model
+model.pkl + vectorizer.pkl]
+    L --> M{Prediction}
+    M --> N[😊 POSITIVE]
+    M --> O[😠 NEGATIVE]
+    M --> P[😐 NEUTRAL]
 ```
 
 ---
