@@ -1,5 +1,10 @@
 # Assignment 2(C) – Sentiment Analysis using Machine Learning
 
+## 🔗 Links
+
+- **Live Demo:** [https://sentiment-analysis-03.onrender.com](https://sentiment-analysis-03.onrender.com)
+
+- **DTT Workspace:** [https://dtt-workspace03.vercel.app/](https://dtt-workspace03.vercel.app/)
 
 ---
 
